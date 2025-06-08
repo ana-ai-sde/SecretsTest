@@ -4,7 +4,7 @@
 
 # AWS
 ## AWS Access Key ID
-AWS_ACCESS_KEY_ID = 'AKIAIWSXFHRM7F6Z3NWQ'
+AWS_ACCESS_KEY_ID = '********************'
 
 ## AWS Secret Access Key
 AWS_ACCESS_SECRET_KEY = 'UpUbsQANRHLf2uuQ7QOlNXPbbtV5fmseW/GgT5D/'
