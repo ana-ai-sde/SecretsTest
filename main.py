@@ -1,12 +1,16 @@
 #!/usr/bin/python
 # coding: utf-8
-from flask import Flask
+from flask import Flask, session
 import config
 import requests
 import psycopg2
 import redis
 
 app = Flask(__name__)
+# Set a secure secret key for session
+app.secret_key = config.APP_SECRET
+# Add configuration to ensure Vary: Cookie header is properly set
+app.config['SESSION_REFRESH_EACH_REQUEST'] = True
 
 @app.route('/req_1')
 def req_one():
@@ -111,6 +115,20 @@ def red_2():
 @app.route('/')
 def entry_point():
     return 'Hello World!'
+
+# Add after request handler to ensure Vary: Cookie header is set for all responses
+@app.after_request
+def add_vary_cookie_header(response):
+    """
+    Ensures that the Vary: Cookie header is set on all responses 
+    to mitigate CVE-2023-30861 vulnerability
+    """
+    response.headers.add('Vary', 'Cookie')
+    # Also add cache control headers to prevent caching of sensitive content
+    response.headers.add('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+    response.headers.add('Pragma', 'no-cache')
+    response.headers.add('Expires', '0')
+    return response
 
 if __name__ == '__main__':
     app.run(debug=True)
