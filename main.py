@@ -5,6 +5,7 @@ import config
 import requests
 import psycopg2
 import redis
+import os
 
 app = Flask(__name__)
 
