@@ -57,7 +57,7 @@ SLACK_WEBHOOK = 'https://hooks.slack.com/services/TMG5MAXLG/B01C26N8U4E/PlVigT9j
 STRIPE_SECRET_KEY = 'sk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 ## Stripe Publishable Key
-STRIPE_PUBLISHABLE_KEY = 'pk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+STRIPE_PUBLISHABLE_KEY = '****************************************6789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 ## Stripe Restricted Key
 STRIPE_RESTRICTED_KEY = 'rk_live_z59MoCJoFc114PpJlP1OnB1O'
@@ -149,7 +149,7 @@ VAR_18 = 'https://hooks.slack.com/services/TMG5MAXLG/B01C26N8U4E/PlVigT9jRstQd0y
 VAR_19 = 'sk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 ## Stripe Publishable Key
-VAR_20 = 'pk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+VAR_20 = '****************************************6789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
 
 ## Stripe Restricted Key
 VAR_21 = 'rk_live_z59MoCJoFc114PpJlP1OnB1O'
