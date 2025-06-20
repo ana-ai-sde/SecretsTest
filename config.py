@@ -1,4 +1,5 @@
 # Configuration files are a really frequent source of secrets
+import os
 
 '''Common Key Types with obvious names'''
 
@@ -47,7 +48,7 @@ SLACK_SIGNING_SECRET = 'f0c8970d9c172fb35ec4c71aa536d401'
 SLACK_APP_TOKEN = 'xapp-1-A01C259PH2A-1440755929120-7d5241948a2cc1b464add85df8a8e75f9040ae2869f6599926ed0b9dcafdb32b'
 
 ## Slack OAuth Access Token
-SLACK_OAUTH_ACCESS_TOKEN = 'xoxb-730191371696-1413868247813-IG7Z6nYevC2hdviE3aJhb5kY'
+SLACK_OAUTH_ACCESS_TOKEN = os.environ.get('SLACK_OAUTH_ACCESS_TOKEN', '')
 
 ## Slack Webhook
 SLACK_WEBHOOK = 'https://hooks.slack.com/services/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'
@@ -139,7 +140,7 @@ VAR_15 = 'f0c8970d9c172fb35ec4c71aa536d401'
 VAR_16 = 'xapp-1-A01C259PH2A-1440755929120-7d5241948a2cc1b464add85df8a8e75f9040ae2869f6599926ed0b9dcafdb32b'
 
 ## Slack OAuth Access Token
-VAR_17 = 'xoxb-730191371696-1413868247813-IG7Z6nYevC2hdviE3aJhb5kY'
+VAR_17 = os.environ.get('SLACK_OAUTH_ACCESS_TOKEN', '')
 
 ## Slack Webhook
 VAR_18 = 'https://hooks.slack.com/services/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'
