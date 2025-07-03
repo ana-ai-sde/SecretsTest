@@ -171,7 +171,7 @@ VAR_25 = 'access_token$production$x0lb8affpzmmnufd$3ea7cb281754b7da7eca131ef9642
 
 # Twilio
 ## Twilio API Key
-VAR_26 = 'SK5d1d319A6Acf7EC9BDeDb8CCe4D76BA8'
+VAR_26 = '**********************************'
 VAR_27 = 'ACXvJ0lkU-BhvkmBkZPUWAxExvPSF6s5En'
 VAR_28 = 'APNLX3uzXotXDUKvurSeS95o8O3RpYuuy6'
 
