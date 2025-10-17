@@ -1,12 +1,28 @@
 #!/usr/bin/python
 # coding: utf-8
-from flask import Flask
+from flask import Flask, make_response
 import config
 import requests
 import psycopg2
 import redis
+import os
 
 app = Flask(__name__)
+
+# Security configurations to prevent session cookie disclosure
+app.config['SECRET_KEY'] = os.environ.get('SECRET_KEY', 'dev-key-change-in-production')
+app.config['SESSION_COOKIE_SECURE'] = True
+app.config['SESSION_COOKIE_HTTPONLY'] = True
+app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
+
+# Add security headers to all responses
+@app.after_request
+def add_security_headers(response):
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, private'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    response.headers['Vary'] = 'Cookie'
+    return response
 
 @app.route('/req_1')
 def req_one():
