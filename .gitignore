@@ -1,0 +1,28 @@
+# Secrets and environment variables
+.env
+*.key
+*.pem
+*.p12
+*.crt
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# OS
+.DS_Store
+Thumbs.db

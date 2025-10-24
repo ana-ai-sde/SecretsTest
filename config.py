@@ -1,251 +1,136 @@
-# Configuration files are a really frequent source of secrets
-
-'''Common Key Types with obvious names'''
-
-# AWS
-## AWS Access Key ID
-AWS_ACCESS_KEY_ID = 'AKIAIWSXFHRM7F6Z3NWQ'
-
-## AWS Secret Access Key
-AWS_ACCESS_SECRET_KEY = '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'
-
-## AWS MWS Auth Token
-MWS_AUTH_TOKEN = 'amzn.mws.f90f3ce6-9b5a-26a7-9a87-4ff8052be2ec'
-
-# Google
-## GCP Credentials
-GCP_PRIVATE_KEY_ID = 'c4c474d61701fd6fd4191883b8fea9a8411bf771'
-GCP_PRIVATE_KEY = '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQChoGF4j4AUnAfj\nbVGP/tSJqAyeYiZfOf4UCwd9+B/2oej3rsiuZmx506kuWVN4Jhg8UocLn5l/OfqU\n2MyV3Mq5VjtGQjYWF7a/Y04yEMRWf+spiJp1iYGS1vTOVjuyYyMa9h+8sbDiBFAD\nBcZejB4FQHxstFtmlnehf7cieMLTa3Wezv8LX8pH0q+pEynuvusQkhe8uPmjUsuo\nWG5W5CgVchQVzQf9eB5xtyt85t6VozMvAEI4h+WwZRdn+EWrQi+z8A8vXF7iUDmu\n2lpypLExcZBrZINMh8ecs8B34JNIYzO4Hod7RB4IwXN8PG/5RHlb7qQbzXSxir2B\n17gPPf8JAgMBAAECggEAHbkdG7sGIqQkJjypInpKc0tKkMj7hgkn8t8pYE7kb+qM\nKZqE0N/IpKnaY8ntGfwlelhx+d7+r0FGFh/9lbTOOkHDslLEWBFB3BYC4B2pwb+S\nC2gSAboJMGwkBpsgrNhi8RcgtIaYASSqYzfpaGNLtQsMJsCPS4Ex3GscjnQXXiJK\n5MExF8VYZVvT8Hq2lvECUpFMTWwM2o/QndwjLrEq/vRI3n7PmweXZGKgLuyOjpWk\ny80qa/IUlB6xO4XHvjnaEGxRq1LSF8hgEGU2Nmd8GDRT5ZLkSk+TMtqPrEbHEi6n\n4pZGndX0XmttWkKcUX/NwB/WZC5ROEsUl8Fyw+T5RQKBgQDMfgFB6Xx+Na2iB33w\nkhzNxo4HPCJzxeAB0zCRpfDpM1GtqK6JsIxvrci5lDAKaP8TQTr/gQxXpbJjE1Dl\n3VWGzFbW4czSw+AqBFl1he20RZhGjATcDCCzSOyEiRhqoJwTPTvqcXRK8NbKGfJR\nV6b4Auw+McNhnEUyfrZzguV93QKBgQDKVlLPhb4O84mINKFK73QFf2xlns0IHI0m\nWqNvY7HxJP9WUH5FgX4r/cO6aIafg+u5j0gNPDd2JD67htnY85EH/n5KNhb9ytsN\n+hkDeidFvdOrD+h9YFHkNoNy3XHwrQ0mtYRj2FBWhhpBsVlHVO2KcLe0TvivinN2\nfIac2uZhHQKBgAYE23KeNbzdRZwUTl+rXU+tPXb3DSiNNXe4SKCw2rNygD/1TBXf\nbXLIEbVsqDFWP9PIQr1Mhhl6VhLWebYaWq8aCqBOiyHVBB8Ye62a4JFCzyWcb3Qu\nozPDvLp18pMI4S8ryTywVDT0e839D4XXZ6G7LEr0WgTgfaTr1+D0hF69AoGBAKIQ\nxKGeAV6eaOGlLjAEXgztRFic+qLto409+jyFQQji1nY/YPSxROtdhkGv6WypUM0/\nW7nmKpJBc9HmsGUaqmcZy/QLIR1FN3IZiaGEXSJ6aqlQw6pw1QcTNvRxNQtOwQLp\nT1Jd9/Nl1HAb6mO9PcqugCY3Pu/z2InmMjg/CVptAoGAMpwMsoen4xEHv4uGZVt8\n8wlvQ2fYnso4wgRSYAkjh8cOHjB85eazlSAsaJvmQ9D1rV086Re5zKxKjrjQWdaT\nRMyIZJMJYZr6c8RKmabOfO1oc5urDdETQjGi3qXJuiu86wp7IoBINdmBEPRl6+m3\nGqJA6hgV5niKAq4sJtv9EW4=\n-----END PRIVATE KEY-----\n'
-
-## Google API Key
-GOOGLE_API_KEY = 'AIzaSyBUPHAjZl3n8Eza66ka6B78iVyPteC5MgM'
-
-## Google Captcha
-GOOGLE_CAPTCHA_KEY = '6Lrjv_b_jgnybWRwKSn2P6lop58PGZ_NfewZWnRT'
-
-# Github
-## Github Personal Access Token
-GITHUB_KEY = '88df97769ab3185f2c0b2a73fdae1b27d89409ca'
-
-## Github App
-GITHUB_CLIENT_ID = 'Iv1.3e3354ce147fd412'
-GITHUB_APP_SECRET = '895b1da4051440395f90e1411c4a1150e423c922'
-
-## Github OAuth App
-GITHUB_OAUTH_CLIENT_ID = '2d7d90e5719c63788b50'
-GITHUB_OAUTH_SECRET = '74e7e1837a98c7e0e4cd7fcf8b955894465964ec'
-
-# Slack
-## Slack App
-SLACK_CLIENT_ID = '730191371696.1410179799078'
-SLACK_CLIENT_SECRET = 'f90dd63cdcb13662a6f4b008081c1524'
-
-## Slack Signing Secret
-SLACK_SIGNING_SECRET = 'f0c8970d9c172fb35ec4c71aa536d401'
-
-## Slack App token
-SLACK_APP_TOKEN = 'xapp-1-A01C259PH2A-1440755929120-7d5241948a2cc1b464add85df8a8e75f9040ae2869f6599926ed0b9dcafdb32b'
-
-## Slack OAuth Access Token
-SLACK_OAUTH_ACCESS_TOKEN = 'xoxb-730191371696-1413868247813-IG7Z6nYevC2hdviE3aJhb5kY'
-
-## Slack Webhook
-SLACK_WEBHOOK = 'https://hooks.slack.com/services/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'
-
-# Stripe
-## Stripe Secret Key
-STRIPE_SECRET_KEY = 'sk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-## Stripe Publishable Key
-STRIPE_PUBLISHABLE_KEY = 'pk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-## Stripe Restricted Key
-STRIPE_RESTRICTED_KEY = 'rk_live_z59MoCJoFc114PpJlP1OnB1O'
-
-# Facebook
-## Access Token
-FACEBOOK_ACCESS_TOKEN = 'EAACEdEose0cBABNVIWZAPVEKXBR'
-
-# Square
-## Square Access Token
-SQUARE_ACCESS_TOKEN = 'sqOatp-TDt6aBq8Z_Oup1JezKC1cK'
-
-## Square OAuth Secret
-SQUARE_OAUTH_SECRET = 'sq0csp-2WvLIfSstr6_FWefA3c p_oeTw0RtICeBsIlUTShsRo'
-
-# Paypal
-## Braintree Access Token
-PAYPAL_BRAINTREE_ACCESS_TOKEN = 'access_token$production$x0lb8affpzmmnufd$3ea7cb281754b7da7eca131ef9642324'
-
-# Twilio
-## Twilio API Key
-TWILIO_API_KEY = 'SK5d1d319A6Acf7EC9BDeDb8CCe4D76BA8'
-TWILIO_ACCOUNT_SID = 'ACXvJ0lkU-BhvkmBkZPUWAxExvPSF6s5En'
-TWILIO_APP_SID = 'APNLX3uzXotXDUKvurSeS95o8O3RpYuuy6'
-
-# Mailgun
-## Mailgun API Key
-MAILGUN_API_KEY = 'key-LPxoYCANGEFkAMHBur4jTjbZ69ngpdbI'
-
-# Okta
-## Okta API Key
-# TBD
-
-
-'''Common Key Types with obscure names'''
-
-# AWS
-## AWS Access Key ID
-VAR_1 = 'AKIAIWSXFHRM7F6Z3NWQ'
-
-## AWS Secret Access Key
-VAR_2 = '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'
-
-## AWS MWS Auth Token
-VAR_3 = 'amzn.mws.f90f3ce6-9b5a-26a7-9a87-4ff8052be2ec'
-
-# Google
-## GCP Credentials
-VAR_4 = 'c4c474d61701fd6fd4191883b8fea9a8411bf771'
-VAR_5 = '-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQChoGF4j4AUnAfj\nbVGP/tSJqAyeYiZfOf4UCwd9+B/2oej3rsiuZmx506kuWVN4Jhg8UocLn5l/OfqU\n2MyV3Mq5VjtGQjYWF7a/Y04yEMRWf+spiJp1iYGS1vTOVjuyYyMa9h+8sbDiBFAD\nBcZejB4FQHxstFtmlnehf7cieMLTa3Wezv8LX8pH0q+pEynuvusQkhe8uPmjUsuo\nWG5W5CgVchQVzQf9eB5xtyt85t6VozMvAEI4h+WwZRdn+EWrQi+z8A8vXF7iUDmu\n2lpypLExcZBrZINMh8ecs8B34JNIYzO4Hod7RB4IwXN8PG/5RHlb7qQbzXSxir2B\n17gPPf8JAgMBAAECggEAHbkdG7sGIqQkJjypInpKc0tKkMj7hgkn8t8pYE7kb+qM\nKZqE0N/IpKnaY8ntGfwlelhx+d7+r0FGFh/9lbTOOkHDslLEWBFB3BYC4B2pwb+S\nC2gSAboJMGwkBpsgrNhi8RcgtIaYASSqYzfpaGNLtQsMJsCPS4Ex3GscjnQXXiJK\n5MExF8VYZVvT8Hq2lvECUpFMTWwM2o/QndwjLrEq/vRI3n7PmweXZGKgLuyOjpWk\ny80qa/IUlB6xO4XHvjnaEGxRq1LSF8hgEGU2Nmd8GDRT5ZLkSk+TMtqPrEbHEi6n\n4pZGndX0XmttWkKcUX/NwB/WZC5ROEsUl8Fyw+T5RQKBgQDMfgFB6Xx+Na2iB33w\nkhzNxo4HPCJzxeAB0zCRpfDpM1GtqK6JsIxvrci5lDAKaP8TQTr/gQxXpbJjE1Dl\n3VWGzFbW4czSw+AqBFl1he20RZhGjATcDCCzSOyEiRhqoJwTPTvqcXRK8NbKGfJR\nV6b4Auw+McNhnEUyfrZzguV93QKBgQDKVlLPhb4O84mINKFK73QFf2xlns0IHI0m\nWqNvY7HxJP9WUH5FgX4r/cO6aIafg+u5j0gNPDd2JD67htnY85EH/n5KNhb9ytsN\n+hkDeidFvdOrD+h9YFHkNoNy3XHwrQ0mtYRj2FBWhhpBsVlHVO2KcLe0TvivinN2\nfIac2uZhHQKBgAYE23KeNbzdRZwUTl+rXU+tPXb3DSiNNXe4SKCw2rNygD/1TBXf\nbXLIEbVsqDFWP9PIQr1Mhhl6VhLWebYaWq8aCqBOiyHVBB8Ye62a4JFCzyWcb3Qu\nozPDvLp18pMI4S8ryTywVDT0e839D4XXZ6G7LEr0WgTgfaTr1+D0hF69AoGBAKIQ\nxKGeAV6eaOGlLjAEXgztRFic+qLto409+jyFQQji1nY/YPSxROtdhkGv6WypUM0/\nW7nmKpJBc9HmsGUaqmcZy/QLIR1FN3IZiaGEXSJ6aqlQw6pw1QcTNvRxNQtOwQLp\nT1Jd9/Nl1HAb6mO9PcqugCY3Pu/z2InmMjg/CVptAoGAMpwMsoen4xEHv4uGZVt8\n8wlvQ2fYnso4wgRSYAkjh8cOHjB85eazlSAsaJvmQ9D1rV086Re5zKxKjrjQWdaT\nRMyIZJMJYZr6c8RKmabOfO1oc5urDdETQjGi3qXJuiu86wp7IoBINdmBEPRl6+m3\nGqJA6hgV5niKAq4sJtv9EW4=\n-----END PRIVATE KEY-----\n'
-
-## Google API Key
-VAR_6 = 'AIzaSyBUPHAjZl3n8Eza66ka6B78iVyPteC5MgM'
-
-## Google Captcha
-VAR_7 = '6Lrjv_b_jgnybWRwKSn2P6lop58PGZ_NfewZWnRT'
-
-# Github
-## Github Personal Access Token
-VAR_8 = '88df97769ab3185f2c0b2a73fdae1b27d89409ca'
-
-## Github App
-VAR_9 = 'Iv1.3e3354ce147fd412'
-VAR_10 = '895b1da4051440395f90e1411c4a1150e423c922'
-
-## Github OAuth App
-VAR_11 = '2d7d90e5719c63788b50'
-VAR_12 = '74e7e1837a98c7e0e4cd7fcf8b955894465964ec'
-
-# Slack
-## Slack App
-VAR_13 = '730191371696.1410179799078'
-VAR_14 = 'f90dd63cdcb13662a6f4b008081c1524'
-
-## Slack Signing Secret
-VAR_15 = 'f0c8970d9c172fb35ec4c71aa536d401'
-
-## Slack App token
-VAR_16 = 'xapp-1-A01C259PH2A-1440755929120-7d5241948a2cc1b464add85df8a8e75f9040ae2869f6599926ed0b9dcafdb32b'
-
-## Slack OAuth Access Token
-VAR_17 = 'xoxb-730191371696-1413868247813-IG7Z6nYevC2hdviE3aJhb5kY'
-
-## Slack Webhook
-VAR_18 = 'https://hooks.slack.com/services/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'
-
-# Stripe
-## Stripe Secret Key
-VAR_19 = 'sk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-## Stripe Publishable Key
-VAR_20 = 'pk_live_abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ'
-
-## Stripe Restricted Key
-VAR_21 = 'rk_live_z59MoCJoFc114PpJlP1OnB1O'
-
-# Facebook
-## Access Token
-VAR_22 = 'EAACEdEose0cBABNVIWZAPVEKXBR'
-
-# Square
-## Square Access Token
-VAR_23 = 'sqOatp-TDt6aBq8Z_Oup1JezKC1cK'
-
-## Square OAuth Secret
-VAR_24 = 'sq0csp-2WvLIfSstr6_FWefA3c p_oeTw0RtICeBsIlUTShsRo'
-
-# Paypal
-## Braintree Access Token
-VAR_25 = 'access_token$production$x0lb8affpzmmnufd$3ea7cb281754b7da7eca131ef9642324'
-
-# Twilio
-## Twilio API Key
-VAR_26 = 'SK5d1d319A6Acf7EC9BDeDb8CCe4D76BA8'
-VAR_27 = 'ACXvJ0lkU-BhvkmBkZPUWAxExvPSF6s5En'
-VAR_28 = 'APNLX3uzXotXDUKvurSeS95o8O3RpYuuy6'
-
-# Mailgun
-## Mailgun API Key
-VAR_29 = 'key-LPxoYCANGEFkAMHBur4jTjbZ69ngpdbI'
-
-'''Generic Credentials with obvious names'''
-
-# Generic db password
-DATABASE_PASSWORD = 'GYW2mMmpG327BtrdTnUL'
-
-# Generic weak redis password
-REDIS_PASSWORD = 'redis'
-
-# Generic weak postgres password
-POSTGRES_PASSWORD = 'postgres'
-
-# Generic weak password
-PASSWORD = 'opensaysme'
-
-# Generic application secret
-APP_SECRET = 'ttn9Jb9ep2U4KvG9hq6e'
-
-# Generic api key
-API_KEY = 'SGwJgqnZYzH945UBWnauBuKXKLEhq5Le'
-
-# Generic api key
-APIKEY = '897f3b11-72f2-4c6f-9a9d-4750cdc609c6'
-
-# Generic api key
-ACCESS_TOKEN = '7340ad40-09b3-11eb-adc1-0242ac120002'
-
-'''Generic Credentials with obscure names that flow into password sinks'''
-
-# Generic password
-SOURCE_1 = 'GYW2mMmpG327BtrdTnUL'
-
-# Generic weak password
-SOURCE_2 = 'redis'
-
-# Generic weak password
-SOURCE_3 = 'opensaysme'
-
-# Generic app secret
-SOURCE_4 = 'ttn9Jb9ep2U4KvG9hq6e'
-
-# Generic api key
-SOURCE_5 = 'SGwJgqnZYzH945UBWnauBuKXKLEhq5Le'
-
-# Generic api key
-SOURCE_6 = '897f3b11-72f2-4c6f-9a9d-4750cdc609c6'
-
-# Generic api key
-SOURCE_7 = '7340ad40-09b3-11eb-adc1-0242ac120002'
-
-
-'''False Positives'''
-
-# Github Hashes
-
-## Obvious name
+# SECURE CONFIGURATION FILE
+# This file has been updated to remove all hardcoded secrets and credentials
+
+import os
+import logging
+
+# Set up logging for configuration warnings
+logger = logging.getLogger(__name__)
+
+def get_env_variable(var_name, default=None, required=True):
+    """
+    Safely retrieve environment variables with logging
+    """
+    value = os.environ.get(var_name, default)
+    if required and not value:
+        logger.error(f"Required environment variable {var_name} is not set")
+        raise ValueError(f"Required environment variable {var_name} is not set")
+    return value
+
+# SECURITY NOTICE:
+# All secrets, API keys, passwords, and credentials have been removed from this file.
+# Use environment variables instead for all sensitive configuration.
+
+'''
+ENVIRONMENT VARIABLES SETUP GUIDE:
+
+For secure operation, set the following environment variables:
+
+# AWS Configuration
+export AWS_ACCESS_KEY_ID="your_aws_access_key"
+export AWS_SECRET_ACCESS_KEY="your_aws_secret_key"
+export AWS_MWS_AUTH_TOKEN="your_mws_token"
+
+# Google Configuration  
+export GCP_PRIVATE_KEY_ID="your_gcp_key_id"
+export GCP_PRIVATE_KEY="your_gcp_private_key"
+export GOOGLE_API_KEY="your_google_api_key"
+export GOOGLE_CAPTCHA_KEY="your_google_captcha_key"
+
+# GitHub Configuration
+export GITHUB_TOKEN="your_github_token"
+export GITHUB_CLIENT_ID="your_github_client_id" 
+export GITHUB_CLIENT_SECRET="your_github_client_secret"
+
+# Slack Configuration
+export SLACK_CLIENT_ID="your_slack_client_id"
+export SLACK_CLIENT_SECRET="your_slack_client_secret"
+export SLACK_SIGNING_SECRET="your_slack_signing_secret"
+export SLACK_BOT_TOKEN="your_slack_bot_token"
+export SLACK_WEBHOOK_URL="your_slack_webhook_url"
+
+# Stripe Configuration
+export STRIPE_SECRET_KEY="your_stripe_secret_key"
+export STRIPE_PUBLISHABLE_KEY="your_stripe_publishable_key"
+
+# Database Configuration
+export DATABASE_URL="your_database_url"
+export POSTGRES_PASSWORD="your_postgres_password"
+export REDIS_PASSWORD="your_redis_password"
+
+# Application Configuration
+export APP_SECRET_KEY="your_app_secret_key"
+export API_KEY="your_api_key"
+
+# Other Service Configuration
+export FACEBOOK_ACCESS_TOKEN="your_facebook_token"
+export SQUARE_ACCESS_TOKEN="your_square_token"
+export PAYPAL_CLIENT_ID="your_paypal_client_id"
+export TWILIO_API_KEY="your_twilio_api_key"
+export MAILGUN_API_KEY="your_mailgun_api_key"
+'''
+
+# Safe configuration values that can be hardcoded (non-sensitive)
+
+# Application settings
+APP_NAME = "Flask Security Demo"
+APP_VERSION = "1.0.0"
+
+# GitHub commit hashes (public information - safe to hardcode)
 GITHUB_COMMIT_SHA_HASH = '120ba2f7db8affd023e83964e5d8afbd10d20fe8'
-
-## Less obvious name
-COMMIT_SHA = '637831c685a5f906c65d6af8389e7988619a3514'
-
-## Obscure name
+COMMIT_SHA = '637831c685a5f906c65d6af8389e7988619a3514' 
 LATEST = '699865bd61fda628b0bea3080ae73d5f11572a74'
 
-# Public Keys
-
-## SSH RSA public key
+# Public keys (safe to hardcode as they are public by nature)
 PUBLIC_KEY_SSH = 'AAAAB3NzaC1yc2EAAAADAQABAAAAgQCqGKukO1De7zhZj6+H0qtjTkVxwTCpvKe4eCZ0FPqri0cb2JZfXJ/DgYSF6vUpwmJG8wVQZKjeGcjDOL5UlsuusFncCzWBQ7RKNUSesmQRMSGkVb1/3j+skZ6UtW+5u09lHNsj6tQ51s1SPrCBkedbNf0Tp0GbMJDyR4e9T04ZZw=='
 
-## Public key file
-PUBLIC_KEY_FILE = '-----BEGIN PUBLIC KEY-----\nMIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCqGKukO1De7zhZj6+H0qtjTkVxwTCpvKe4eCZ0\nFPqri0cb2JZfXJ/DgYSF6vUpwmJG8wVQZKjeGcjDOL5UlsuusFncCzWBQ7RKNUSesmQRMSGkVb1/\n3j+skZ6UtW+5u09lHNsj6tQ51s1SPrCBkedbNf0Tp0GbMJDyR4e9T04ZZwIDAQAB\n-----END PUBLIC KEY-----'
+PUBLIC_KEY_FILE = '''-----BEGIN PUBLIC KEY-----
+MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQCqGKukO1De7zhZj6+H0qtjTkVxwTCpvKe4eCZ0
+FPqri0cb2JZfXJ/DgYSF6vUpwmJG8wVQZKjeGcjDOL5UlsuusFncCzWBQ7RKNUSesmQRMSGkVb1/
+3j+skZ6UtW+5u09lHNsj6tQ51s1SPrCBkedbNf0Tp0GbMJDyR4e9T04ZZwIDAQAB
+-----END PUBLIC KEY-----'''
+
+# DEPRECATED: The following variables are no longer used
+# They have been replaced with secure environment variable access
+# Do not use these in your application code
+
+# Legacy variable mappings for backward compatibility
+# These now throw errors if accessed to enforce security
+
+class SecureConfig:
+    """
+    Secure configuration class that prevents access to hardcoded secrets
+    """
+    
+    def __getattr__(self, name):
+        # List of deprecated secret variables
+        deprecated_secrets = [
+            'AWS_ACCESS_KEY_ID', 'AWS_ACCESS_SECRET_KEY', 'MWS_AUTH_TOKEN',
+            'GCP_PRIVATE_KEY_ID', 'GCP_PRIVATE_KEY', 'GOOGLE_API_KEY', 'GOOGLE_CAPTCHA_KEY',
+            'GITHUB_KEY', 'GITHUB_CLIENT_ID', 'GITHUB_APP_SECRET', 'GITHUB_OAUTH_CLIENT_ID', 'GITHUB_OAUTH_SECRET',
+            'SLACK_CLIENT_ID', 'SLACK_CLIENT_SECRET', 'SLACK_SIGNING_SECRET', 'SLACK_APP_TOKEN',
+            'SLACK_OAUTH_ACCESS_TOKEN', 'SLACK_WEBHOOK', 'STRIPE_SECRET_KEY', 'STRIPE_PUBLISHABLE_KEY',
+            'STRIPE_RESTRICTED_KEY', 'FACEBOOK_ACCESS_TOKEN', 'SQUARE_ACCESS_TOKEN', 'SQUARE_OAUTH_SECRET',
+            'PAYPAL_BRAINTREE_ACCESS_TOKEN', 'TWILIO_API_KEY', 'TWILIO_ACCOUNT_SID', 'TWILIO_APP_SID',
+            'MAILGUN_API_KEY', 'DATABASE_PASSWORD', 'REDIS_PASSWORD', 'POSTGRES_PASSWORD',
+            'PASSWORD', 'APP_SECRET', 'API_KEY', 'APIKEY', 'ACCESS_TOKEN',
+            'SOURCE_1', 'SOURCE_2', 'SOURCE_3', 'SOURCE_4', 'SOURCE_5', 'SOURCE_6', 'SOURCE_7',
+            'VAR_1', 'VAR_2', 'VAR_3', 'VAR_4', 'VAR_5', 'VAR_6', 'VAR_7', 'VAR_8', 'VAR_9', 'VAR_10',
+            'VAR_11', 'VAR_12', 'VAR_13', 'VAR_14', 'VAR_15', 'VAR_16', 'VAR_17', 'VAR_18', 'VAR_19',
+            'VAR_20', 'VAR_21', 'VAR_22', 'VAR_23', 'VAR_24', 'VAR_25', 'VAR_26', 'VAR_27', 'VAR_28', 'VAR_29'
+        ]
+        
+        if name in deprecated_secrets:
+            raise AttributeError(
+                f"Access to hardcoded secret '{name}' is prohibited for security reasons. "
+                f"Use environment variables instead: os.environ.get('{name}')"
+            )
+        
+        raise AttributeError(f"'{self.__class__.__name__}' object has no attribute '{name}'")
+
+# Create a secure config instance
+config = SecureConfig()
+
+# Backwards compatibility warning
+def __getattr__(name):
+    return getattr(config, name)
