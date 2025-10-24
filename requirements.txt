@@ -20,3 +20,7 @@ typed-ast==1.4.1
 urllib3==1.25.10
 Werkzeug==1.0.1
 wrapt==1.12.1
+
+# Security dependencies
+flask-talisman==0.8.1  # Security headers and HTTPS enforcement
+python-dotenv==0.19.2  # Environment variable management
