@@ -10,15 +10,17 @@ app = Flask(__name__)
 
 @app.route('/req_1')
 def req_one():
-    # hardcoded api secret in obvious header
-    headers = {'X-API-KEY' : 'CkSaSTFTEJ4BSpSAULQJBvpc586JhCxT'}
+    # Using environment variable instead of hardcoded secret
+    api_key = config.API_KEY or 'default_key'
+    headers = {'X-API-KEY' : api_key}
     results = requests.get('https://bonjarber.com/', headers=headers)
     return results.text
 
 @app.route('/req_2')
 def req_two():
-    # hardcoded secret in request
-    results = requests.get('https://bonjarber.com/', auth=('admin','password'))
+    # Using environment variable instead of hardcoded secret
+    password = config.PASSWORD or 'default_password'
+    results = requests.get('https://bonjarber.com/', auth=('admin', password))
     return results.text
 
 @app.route('/req_3')
@@ -43,15 +45,17 @@ def req_five():
 
 @app.route('/req_6')
 def req_six():
-    # hardcoded secret in obscure header
-    headers = {'X-CUSTOM-HEADER' : 'r87hh5MgYZwYWqk7yzmvvG'}
+    # Using environment variable instead of hardcoded secret
+    custom_token = config.ACCESS_TOKEN or 'default_token'
+    headers = {'X-CUSTOM-HEADER' : custom_token}
     results = requests.get('https://bonjarber.com/', headers=headers)
     return results.text
 
 @app.route('/req_7')
 def req_seven():
-    # hardcoded secret in obvious post body
-    data = {'password' : 'r87hh5MgYZwYWqk7yzmvvG'}
+    # Using environment variable instead of hardcoded secret
+    password = config.PASSWORD or 'default_password'
+    data = {'password' : password}
     results = requests.get('https://bonjarber.com/', data=data)
     return results.text
 
@@ -64,8 +68,9 @@ def req_eight():
 
 @app.route('/req_9')
 def req_nine():
-    # hardcoded secret in obscure post body
-    data = {'value' : 'r87hh5MgYZwYWqk7yzmvvG'}
+    # Using environment variable instead of hardcoded secret
+    value = config.API_KEY or 'default_value'
+    data = {'value' : value}
     results = requests.get('https://bonjarber.com/', data=data)
     return results.text
 
@@ -88,12 +93,13 @@ def pos_one():
 
 @app.route('/pos_2')
 def pos_2():
-    # config secret in postgres connection
+    # Using environment variable instead of hardcoded secret
+    password = config.POSTGRES_PASSWORD or 'default_password'
     conn = psycopg2.connect(
         host="localhost",
         database="test",
         user="postgres",
-        password="vsecret")
+        password=password)
     return conn
 
 @app.route('/red_1')
@@ -104,8 +110,9 @@ def red_one():
 
 @app.route('/red_2')
 def red_2():
-    # hardcoded secret in redis connection
-    redis_db = redis.StrictRedis(host="localhost", port=6379, db=0, password='redis')
+    # Using environment variable instead of hardcoded secret
+    redis_password = config.REDIS_PASSWORD or 'default_password'
+    redis_db = redis.StrictRedis(host="localhost", port=6379, db=0, password=redis_password)
     return redis_db
 
 @app.route('/')
@@ -113,4 +120,8 @@ def entry_point():
     return 'Hello World!'
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Debug mode disabled for security in production
+    # Use environment variable to control debug mode
+    import os
+    debug_mode = os.getenv('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(debug=debug_mode)
