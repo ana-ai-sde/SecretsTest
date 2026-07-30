@@ -1,12 +1,45 @@
 #!/usr/bin/python
 # coding: utf-8
-from flask import Flask
+from flask import Flask, jsonify
 import config
 import requests
 import psycopg2
 import redis
+import os
 
 app = Flask(__name__)
+
+# Security: Disable debug mode in production
+app.config['DEBUG'] = False
+app.config['PROPAGATE_EXCEPTIONS'] = False
+
+# Security: Add security headers to prevent information disclosure
+@app.after_request
+def add_security_headers(response):
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    response.headers['Content-Security-Policy'] = "default-src 'self'"
+    response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, private'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
+
+# Security: Custom error handlers to prevent information disclosure
+@app.errorhandler(404)
+def not_found(error):
+    return jsonify({'error': 'Resource not found'}), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    return jsonify({'error': 'Internal server error'}), 500
+
+@app.errorhandler(Exception)
+def handle_exception(error):
+    # Log the error securely (without exposing to user)
+    app.logger.error(f'Unhandled exception: {str(error)}')
+    return jsonify({'error': 'An error occurred'}), 500
 
 @app.route('/req_1')
 def req_one():
@@ -113,4 +146,6 @@ def entry_point():
     return 'Hello World!'
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Security: Use environment variable for debug mode, default to False
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(debug=debug_mode, host='127.0.0.1', port=5000)
