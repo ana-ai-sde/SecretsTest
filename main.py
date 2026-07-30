@@ -1,24 +1,26 @@
 #!/usr/bin/python
 # coding: utf-8
+# SECURITY FIX: All hardcoded secrets have been replaced with environment variables
 from flask import Flask
 import config
 import requests
 import psycopg2
 import redis
+import os
 
 app = Flask(__name__)
 
 @app.route('/req_1')
 def req_one():
-    # hardcoded api secret in obvious header
-    headers = {'X-API-KEY' : 'CkSaSTFTEJ4BSpSAULQJBvpc586JhCxT'}
+    # SECURITY FIX: Using environment variable instead of hardcoded secret
+    headers = {'X-API-KEY' : os.environ.get('REQ_1_API_KEY', '')}
     results = requests.get('https://bonjarber.com/', headers=headers)
     return results.text
 
 @app.route('/req_2')
 def req_two():
-    # hardcoded secret in request
-    results = requests.get('https://bonjarber.com/', auth=('admin','password'))
+    # SECURITY FIX: Using environment variables instead of hardcoded credentials
+    results = requests.get('https://bonjarber.com/', auth=(os.environ.get('REQ_2_USERNAME', 'admin'), os.environ.get('REQ_2_PASSWORD', '')))
     return results.text
 
 @app.route('/req_3')
@@ -43,15 +45,15 @@ def req_five():
 
 @app.route('/req_6')
 def req_six():
-    # hardcoded secret in obscure header
-    headers = {'X-CUSTOM-HEADER' : 'r87hh5MgYZwYWqk7yzmvvG'}
+    # SECURITY FIX: Using environment variable instead of hardcoded secret
+    headers = {'X-CUSTOM-HEADER' : os.environ.get('REQ_6_CUSTOM_HEADER', '')}
     results = requests.get('https://bonjarber.com/', headers=headers)
     return results.text
 
 @app.route('/req_7')
 def req_seven():
-    # hardcoded secret in obvious post body
-    data = {'password' : 'r87hh5MgYZwYWqk7yzmvvG'}
+    # SECURITY FIX: Using environment variable instead of hardcoded secret
+    data = {'password' : os.environ.get('REQ_7_PASSWORD', '')}
     results = requests.get('https://bonjarber.com/', data=data)
     return results.text
 
@@ -64,8 +66,8 @@ def req_eight():
 
 @app.route('/req_9')
 def req_nine():
-    # hardcoded secret in obscure post body
-    data = {'value' : 'r87hh5MgYZwYWqk7yzmvvG'}
+    # SECURITY FIX: Using environment variable instead of hardcoded secret
+    data = {'value' : os.environ.get('REQ_9_VALUE', '')}
     results = requests.get('https://bonjarber.com/', data=data)
     return results.text
 
@@ -88,12 +90,12 @@ def pos_one():
 
 @app.route('/pos_2')
 def pos_2():
-    # config secret in postgres connection
+    # SECURITY FIX: Using environment variable instead of hardcoded secret
     conn = psycopg2.connect(
         host="localhost",
         database="test",
         user="postgres",
-        password="vsecret")
+        password=os.environ.get('POS_2_PASSWORD', ''))
     return conn
 
 @app.route('/red_1')
@@ -104,8 +106,8 @@ def red_one():
 
 @app.route('/red_2')
 def red_2():
-    # hardcoded secret in redis connection
-    redis_db = redis.StrictRedis(host="localhost", port=6379, db=0, password='redis')
+    # SECURITY FIX: Using environment variable instead of hardcoded secret
+    redis_db = redis.StrictRedis(host="localhost", port=6379, db=0, password=os.environ.get('RED_2_PASSWORD', ''))
     return redis_db
 
 @app.route('/')
