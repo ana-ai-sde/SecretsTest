@@ -5,8 +5,41 @@ import config
 import requests
 import psycopg2
 import redis
+import os
 
 app = Flask(__name__)
+
+# Security headers middleware
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses"""
+    # Strict-Transport-Security (HSTS) - Force HTTPS
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains; preload'
+
+    # X-Content-Type-Options - Prevent MIME type sniffing
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+
+    # X-Frame-Options - Prevent clickjacking
+    response.headers['X-Frame-Options'] = 'DENY'
+
+    # X-XSS-Protection - Enable XSS filter
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+
+    # Content-Security-Policy - Restrict resource loading
+    response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none';"
+
+    # Cache-Control - Prevent caching of sensitive data
+    response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate, private'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+
+    # Referrer-Policy - Control referrer information
+    response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+
+    # Permissions-Policy - Control browser features
+    response.headers['Permissions-Policy'] = 'geolocation=(), microphone=(), camera=()'
+
+    return response
 
 @app.route('/req_1')
 def req_one():
@@ -113,4 +146,7 @@ def entry_point():
     return 'Hello World!'
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Security fix: Disable debug mode in production
+    # Use environment variable to control debug mode
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(debug=debug_mode, host='127.0.0.1')
