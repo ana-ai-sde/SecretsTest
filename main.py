@@ -5,8 +5,23 @@ import config
 import requests
 import psycopg2
 import redis
+import os
 
 app = Flask(__name__)
+
+# Security headers middleware
+@app.after_request
+def add_security_headers(response):
+    """Add security headers to all responses"""
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'SAMEORIGIN'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
+    response.headers['Strict-Transport-Security'] = 'max-age=31536000; includeSubDomains'
+    response.headers['Content-Security-Policy'] = "default-src 'self'"
+    response.headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, max-age=0'
+    response.headers['Pragma'] = 'no-cache'
+    response.headers['Expires'] = '0'
+    return response
 
 @app.route('/req_1')
 def req_one():
@@ -113,4 +128,7 @@ def entry_point():
     return 'Hello World!'
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Security fix: Disable debug mode in production
+    # Debug mode should only be enabled in development environments
+    debug_mode = os.environ.get('FLASK_DEBUG', 'False').lower() == 'true'
+    app.run(debug=debug_mode)
